@@ -12,7 +12,7 @@ Two adventures at sea. Inkbound plays in a phone’s browser, and both games can
 
 ## Play Inkbound on a phone
 
-[Open Inkbound in the browser](https://jefrix.github.io/Kodi/inkbound/) and tap **Play**. Turn the phone sideways. Steer with your left thumb and use the gold button on the right. The phone version has five chapters, including the new **V — The Overdue Sea**, and progress is saved in that browser. The Windows download has chapters I–IV.
+[Open Inkbound in the browser](https://jefrix.github.io/Kodi/inkbound/) and tap **Play**. Turn the phone sideways. Steer with your left thumb and use the gold button on the right. The phone version has six chapters, including **V — The Overdue Sea** and **VI — The Blank Page**, and progress is saved in that browser. The Windows download has chapters I–IV.
 
 The browser version is in `inkbound`. Its editable Godot 4.8 project is in `source/inkbound-web`; export the Web preset to rebuild it.
 

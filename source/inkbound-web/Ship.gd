@@ -220,7 +220,7 @@ func btn(s,x,y,w,fn,primary=false,h=68,px=26):
  b.size=Vector2(w,h)
  b.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
  b.add_theme_font_override("font",regular)
- while px>15 and regular.get_string_size(s,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>w-24:
+ while px>15 and regular.get_multiline_string_size(s,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>w-24:
   px-=1
  b.add_theme_font_size_override("font_size",px)
  for key in ["normal","pressed","hover","focus"]:
@@ -296,16 +296,14 @@ func intro():
  portrait(17,78,85,520)
  panel(551,98,700,606,PAPER)
  panel(551,98,700,10,RED)
- words("THE VOYAGE OF KODI   /   CHAPTERS I – V",590,112,630,40,25,RED,true)
+ words("THE VOYAGE OF KODI   /   CHAPTERS I – VI",590,112,630,40,25,RED,true)
  words("INKBOUND",588,146,632,112,96,DARK,true)
- words("Six sailors. One pen. A sea that’s nine years overdue.",590,256,632,44,25,DARK)
- var rows=[["I     The Extra Place",start_story,"game","visited",resume],["II    Port Errata",enter_port,"port","step",enter_port.bind(true)],["III   Yesterday Station",enter_rail,"rail","stage",enter_rail.bind(true)],["IV   The Night Shift",enter_watch,"watch","stage",enter_watch.bind(true)],["V    The Overdue Sea",enter_tide,"tide","stage",enter_tide.bind(true)]]
+ words("Six sailors. One pen. One very blank page.",590,256,632,44,25,DARK)
+ var rows=[["I","The Extra Place",enter_story,"game","visited"],["II","Port Errata",enter_port,"port","step"],["III","Yesterday Station",enter_rail,"rail","stage"],["IV","The Night Shift",enter_watch,"watch","stage"],["V","The Overdue Sea",enter_tide,"tide","stage"],["VI","The Blank Page",enter_page,"page","stage"]]
  for j in rows.size():
   var row=rows[j]
-  var going=save.has_section_key(row[2],row[3])
-  btn("   "+row[0],590,306+j*78,410 if going else 632,row[1],j==4,70,27).alignment=HORIZONTAL_ALIGNMENT_LEFT
-  if going:
-   btn("Continue",1012,306+j*78,210,row[4],true,70,27)
+  var going=save.has_section_key(row[3],row[4])
+  btn(row[0]+("   •   Continue" if going else "")+"\n"+row[1],590+j%2*322,306+j/2*128,310,row[2],j==rows.size()-1,118,28)
  settings()
 
 func enter_rail(continuing=false):
@@ -327,6 +325,22 @@ func enter_watch(continuing=false):
 func switch_watch(continuing):
  get_tree().set_meta("continue_watch",continuing)
  get_tree().change_scene_to_file("res://Watch.tscn")
+
+func enter_story():
+ if save.has_section_key("game","visited"):
+  scene(0,"Back aboard","Starting a new journey will replace your Chapter One checkpoint.",[["Continue from checkpoint",resume],["Restart Chapter One",start_story]])
+  return
+ start_story()
+
+func enter_page(continuing=false):
+ if not continuing and save.has_section_key("page","stage"):
+  scene(14,"Back to the page","Starting a new journey will replace your Chapter Six checkpoint.",[["Continue from checkpoint",enter_page.bind(true)],["Restart Chapter Six",switch_page.bind(false)]],"The pen")
+  return
+ switch_page(continuing)
+
+func switch_page(continuing):
+ get_tree().set_meta("continue_page",continuing)
+ get_tree().change_scene_to_file("res://Page.tscn")
 
 func enter_tide(continuing=false):
  if not continuing and save.has_section_key("tide","stage"):

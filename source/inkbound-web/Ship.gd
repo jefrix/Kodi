@@ -296,14 +296,14 @@ func intro():
  portrait(17,78,85,520)
  panel(551,98,700,606,PAPER)
  panel(551,98,700,10,RED)
- words("THE VOYAGE OF KODI   /   CHAPTERS I – VI",590,112,630,40,25,RED,true)
+ words("THE VOYAGE OF KODI   /   CHAPTERS I – VII",590,112,630,40,25,RED,true)
  words("INKBOUND",588,146,632,112,96,DARK,true)
- words("Six sailors. One pen. One very blank page.",590,256,632,44,25,DARK)
- var rows=[["I","The Extra Place",enter_story,"game","visited"],["II","Port Errata",enter_port,"port","step"],["III","Yesterday Station",enter_rail,"rail","stage"],["IV","The Night Shift",enter_watch,"watch","stage"],["V","The Overdue Sea",enter_tide,"tide","stage"],["VI","The Blank Page",enter_page,"page","stage"]]
+ words("Six sailors. One pen. Somebody at the door.",590,256,632,44,25,DARK)
+ var rows=[["I","The Extra Place",enter_story,"game","visited"],["II","Port Errata",enter_port,"port","step"],["III","Yesterday Station",enter_rail,"rail","stage"],["IV","The Night Shift",enter_watch,"watch","stage"],["V","The Overdue Sea",enter_tide,"tide","stage"],["VI","The Blank Page",enter_page,"page","stage"],["VII","Somebody at the Door",enter_desk,"desk","stage"]]
  for j in rows.size():
   var row=rows[j]
   var going=save.has_section_key(row[3],row[4])
-  btn(row[0]+("   •   Continue" if going else "")+"\n"+row[1],590+j%2*322,306+j/2*128,310,row[2],j==rows.size()-1,118,28)
+  btn(row[0]+("   •   Continue" if going else "")+"\n"+row[1],590+j%2*322,306+j/2*96,632 if j==6 else 310,row[2],j==rows.size()-1,88,25)
  settings()
 
 func enter_rail(continuing=false):
@@ -341,6 +341,16 @@ func enter_page(continuing=false):
 func switch_page(continuing):
  get_tree().set_meta("continue_page",continuing)
  get_tree().change_scene_to_file("res://Page.tscn")
+
+func enter_desk(continuing=false):
+ if not continuing and save.has_section_key("desk","stage"):
+  scene(11,"Back to the door","Starting a new journey will replace your Chapter Seven checkpoint.",[["Continue from checkpoint",enter_desk.bind(true)],["Restart Chapter Seven",switch_desk.bind(false)]])
+  return
+ switch_desk(continuing)
+
+func switch_desk(continuing):
+ get_tree().set_meta("continue_desk",continuing)
+ get_tree().change_scene_to_file("res://Desk.tscn")
 
 func enter_tide(continuing=false):
  if not continuing and save.has_section_key("tide","stage"):

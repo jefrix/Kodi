@@ -444,7 +444,7 @@ func finish(home):
   save.set_value("voyage","door","supper" if home else "chair")
   save.save(LOG)
  # The missing full stop at the end is deliberate.
- scene(14,"No full stop","You write the last line and leave off the full stop. The pen looks at the gap for a long time. It leaves it alone.\n\nThen somebody knocks on the door. From your side",[["Chapter select",title_screen],["Play again",switch_page.bind(false)]],"The pen")
+ scene(14,"No full stop","You write the last line and leave off the full stop. The pen looks at the gap for a long time. It leaves it alone.\n\nThen somebody knocks on the door. From your side",[["Answer the door",enter_desk],["Chapter select",title_screen]],"The pen")
 
 func verify():
  for owner_of_pen in ["aboard","reader"]:

@@ -275,7 +275,7 @@ func finish(stay):
    save.erase_section("watch")
   save.set_value("voyage","beacon","reef" if stay else "boats")
   save.save(LOG)
- scene(6,"Lost and found","The keeper counts thirteen slippers. Inside the extra one is a library card.\n\nBorrower: Mabel.\nBook: The Complete History of the Sea.\nOverdue: one ocean.",[["Chapter select",title_screen],["Play again",switch_watch.bind(false)]])
+ scene(6,"Lost and found","The keeper counts thirteen slippers. Inside the extra one is a library card.\n\nBorrower: Mabel.\nBook: The Complete History of the Sea.\nOverdue: one ocean.",[["Take the card to the library",enter_tide],["Chapter select",title_screen]])
 
 func verify():
  for path in ["are","will"]:

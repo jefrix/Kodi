@@ -28,7 +28,7 @@ a{color:#ffc34a}
 <canvas id="canvas" tabindex="0">Your browser can’t show this game.</canvas>
 <div id="start" class="cover">
  <h1>INKBOUND</h1>
- <p id="note">Four chapters at sea. Best with your phone turned sideways.</p>
+ <p id="note">Five chapters at sea. Best with your phone turned sideways.</p>
  <button id="play">Play</button>
 </div>
 <div id="turn" class="cover">
@@ -50,7 +50,7 @@ a{color:#ffc34a}
 <script src="index.js"></script>
 <script>
 (function(){
- var engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3613484,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),play=document.getElementById('play'),note=document.getElementById('note'),start=document.getElementById('start');
+ var engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3633488,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),play=document.getElementById('play'),note=document.getElementById('note'),start=document.getElementById('start');
  function fail(e){
   console.error(e);start.hidden=false;document.body.classList.remove('playing');
   note.textContent='The game couldn’t load. Check your connection, then reload this page.';

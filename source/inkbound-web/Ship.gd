@@ -296,16 +296,16 @@ func intro():
  portrait(17,78,85,520)
  panel(551,98,700,606,PAPER)
  panel(551,98,700,10,RED)
- words("THE VOYAGE OF KODI   /   CHAPTERS I – IV",590,112,630,40,25,RED,true)
+ words("THE VOYAGE OF KODI   /   CHAPTERS I – V",590,112,630,40,25,RED,true)
  words("INKBOUND",588,146,632,112,96,DARK,true)
- words("Six sailors. One pen. A lighthouse that needs a night off.",590,256,632,44,25,DARK)
- var rows=[["I     The Extra Place",start_story,"game","visited",resume],["II    Port Errata",enter_port,"port","step",enter_port.bind(true)],["III   Yesterday Station",enter_rail,"rail","stage",enter_rail.bind(true)],["IV   The Night Shift",enter_watch,"watch","stage",enter_watch.bind(true)]]
- for j in 4:
+ words("Six sailors. One pen. A sea that’s nine years overdue.",590,256,632,44,25,DARK)
+ var rows=[["I     The Extra Place",start_story,"game","visited",resume],["II    Port Errata",enter_port,"port","step",enter_port.bind(true)],["III   Yesterday Station",enter_rail,"rail","stage",enter_rail.bind(true)],["IV   The Night Shift",enter_watch,"watch","stage",enter_watch.bind(true)],["V    The Overdue Sea",enter_tide,"tide","stage",enter_tide.bind(true)]]
+ for j in rows.size():
   var row=rows[j]
   var going=save.has_section_key(row[2],row[3])
-  btn("   "+row[0],590,306+j*97,410 if going else 632,row[1],j==3,86,28).alignment=HORIZONTAL_ALIGNMENT_LEFT
+  btn("   "+row[0],590,306+j*78,410 if going else 632,row[1],j==4,70,27).alignment=HORIZONTAL_ALIGNMENT_LEFT
   if going:
-   btn("Continue",1012,306+j*97,210,row[4],true,86,28)
+   btn("Continue",1012,306+j*78,210,row[4],true,70,27)
  settings()
 
 func enter_rail(continuing=false):
@@ -328,6 +328,16 @@ func switch_watch(continuing):
  get_tree().set_meta("continue_watch",continuing)
  get_tree().change_scene_to_file("res://Watch.tscn")
 
+func enter_tide(continuing=false):
+ if not continuing and save.has_section_key("tide","stage"):
+  scene(9,"Back to the library","Starting a new journey will replace your Chapter Five checkpoint.",[["Continue from checkpoint",enter_tide.bind(true)],["Restart Chapter Five",switch_tide.bind(false)]],"The library")
+  return
+ switch_tide(continuing)
+
+func switch_tide(continuing):
+ get_tree().set_meta("continue_tide",continuing)
+ get_tree().change_scene_to_file("res://Tide.tscn")
+
 func enter_port(continuing=false):
  if not continuing and save.has_section_key("port","step"):
   scene(8,"Return to port","You have a Chapter Two checkpoint. A fresh arrival will replace it.",[["Continue from checkpoint",enter_port.bind(true)],["Restart Chapter Two",switch_port.bind(false)]])
@@ -338,14 +348,14 @@ func switch_port(continuing):
  get_tree().set_meta("continue_port",continuing)
  get_tree().change_scene_to_file("res://Port.tscn")
 
-func scene(i,title,body,options):
+func scene(i,title,body,options,who=""):
  clear("story")
  panel(0,0,1280,720,Color("0a101958"))
  panel(51,90,542,542,DARK).rotation=-.023
  portrait(i,61,95,520)
  panel(535,98,725,606,PAPER)
  panel(535,98,12,606,RED)
- words((NAMES[i] if i<6 else ["Mara Vale","Ione","Port Errata","The archive","The red heron","The crew","Yesterday Station","Conductor Nell","The proofreader","Coach Seven","The last ticket","The night watch"][i-6]).to_upper(),582,108,650,38,26,RED,true)
+ words((who if who!="" else NAMES[i] if i<6 else ["Mara Vale","Ione","Port Errata","The archive","The red heron","The crew","Yesterday Station","Conductor Nell","The proofreader","Coach Seven","The last ticket","The night watch"][i-6]).to_upper(),582,108,650,38,26,RED,true)
  words(title,582,146,650,66,46,DARK,true)
  var first=694-options.size()*98
  words(body,582,216,650,first-226,32,DARK)

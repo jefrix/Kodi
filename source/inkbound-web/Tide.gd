@@ -380,7 +380,7 @@ func finish(aboard):
    save.erase_section("tide")
   save.set_value("voyage","pen","aboard" if aboard else "reader")
   save.save(LOG)
- scene(6,"Also overdue","There’s a second card stuck to Mabel’s.\n\nBorrower: Kodi. Book: Chapter Six.\nCondition: blank.\n\nMara hands you a pen. It’s already warm.",[["Chapter select",title_screen],["Play again",switch_tide.bind(false)]])
+ scene(6,"Also overdue","There’s a second card stuck to Mabel’s.\n\nBorrower: Kodi. Book: Chapter Six.\nCondition: blank.\n\nMara hands you a pen. It’s already warm.",[["Open Chapter Six",enter_page],["Chapter select",title_screen]])
 
 func verify():
  for light in ["reef","boats"]:

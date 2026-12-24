@@ -8,7 +8,13 @@ Two adventures at sea for Windows PCs. Both include Godot 4.8.
 | Find a missing crewmate, put a street back on the map, catch a train to Yesterday and take the night shift on a whale’s back. Change what happens by editing the words in your journal. | Five correspondents, five accounts of what happened. Break a seal, look for evidence and choose a reply to see what your correspondent reveals next. |
 | [Download Inkbound · Chapters I–IV](https://github.com/jefrix/Kodi/releases/download/v1.1/Inkbound-Chapter-Four.zip) | [Download Letters from the Seven Seas](https://github.com/jefrix/Kodi/releases/download/v1.0/Letters-from-the-Seven-Seas.zip) |
 
-## How to play
+## Play Inkbound on a phone
+
+[Open Inkbound in the browser](https://jefrix.github.io/Kodi/inkbound/) and tap **Play**. Turn the phone sideways. Steer with your left thumb and use the gold button on the right. All four chapters are included, and progress is saved in that browser.
+
+The browser version is in `inkbound`. Its editable Godot 4.8 project is in `source/inkbound-web`; export the Web preset to rebuild it.
+
+## How to play on Windows
 
 Right-click the downloaded ZIP, choose **Extract All**, then open the extracted folder and double-click **Play.cmd**. Keep the Game folder next to the launcher.
 

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Inkbound">
+<meta name="theme-color" content="#101c2b">
+<title>Inkbound</title>
+
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#101c2b;color:#fff2ce;font-family:system-ui,sans-serif;
+ touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#canvas{display:block;position:fixed;inset:0;outline:none;touch-action:none}
+.cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;background:#101c2b}
+.cover[hidden]{display:none}
+h1{margin:0;font-size:clamp(40px,11vmin,88px);letter-spacing:.04em;color:#ffc34a}
+p{margin:0;font-size:18px;line-height:1.45;max-width:30em}
+button{font:700 24px system-ui,sans-serif;color:#101c2b;background:#ffc34a;border:0;border-radius:12px;padding:18px 56px;min-width:220px}
+button:disabled{background:#31526a;color:#fff2ce}
+a{color:#ffc34a}
+#turn{display:none;z-index:2;font-size:20px}
+@media (orientation:portrait) and (pointer:coarse){body.playing #turn{display:flex}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Your browser can’t show this game.</canvas>
+<div id="start" class="cover">
+ <h1>INKBOUND</h1>
+ <p id="note">Four chapters at sea. Best with your phone turned sideways.</p>
+ <button id="play">Play</button>
+</div>
+<div id="turn" class="cover">
+ <p><strong>Turn your phone sideways to play.</strong></p>
+ <p>If the picture doesn’t turn, switch off rotation lock.</p>
+</div>
+<script>
+// The browser keeps music going when a phone is locked or the tab is hidden,
+// so remember each audio context and pause it then.
+(function(){
+ var Base=window.AudioContext||window.webkitAudioContext,all=[];
+ if(!Base)return;
+ window.AudioContext=class extends Base{constructor(o){super(o);all.push(this);}};
+ document.addEventListener('visibilitychange',function(){
+  all.forEach(function(c){(document.hidden?c.suspend():c.resume()).catch(function(){});});
+ });
+})();
+</script>
+<script src="index.js"></script>
+<script>
+(function(){
+ var engine=new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3613484,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}),play=document.getElementById('play'),note=document.getElementById('note'),start=document.getElementById('start');
+ function fail(e){
+  console.error(e);start.hidden=false;document.body.classList.remove('playing');
+  note.textContent='The game couldn’t load. Check your connection, then reload this page.';
+  play.disabled=false;play.textContent='Reload';play.onclick=function(){location.reload();};
+ }
+ var missing=Engine.getMissingFeatures({threads:false});
+ if(missing.length){play.hidden=true;note.textContent='This browser can’t run the game. Try the latest Chrome or Safari. Missing: '+missing.join(', ');return;}
+ play.onclick=function(){
+  play.disabled=true;play.textContent='Loading';
+  document.body.classList.add('playing');
+  // Android fills the screen and turns sideways. iPhones ignore this part.
+  if(matchMedia('(pointer:coarse)').matches&&document.documentElement.requestFullscreen){
+   document.documentElement.requestFullscreen({navigationUI:'hide'}).then(function(){
+    return screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');
+   }).catch(function(){});
+  }
+  engine.startGame({onProgress:function(now,total){
+   if(total>0)play.textContent='Loading '+Math.min(99,Math.floor(now/total*100))+'%';
+  }}).then(function(){start.hidden=true;document.getElementById('canvas').focus();},fail);
+ };
+})();
+</script>
+</body>
+</html>
+

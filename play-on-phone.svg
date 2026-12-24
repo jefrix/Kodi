@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64" role="img" aria-label="Play Inkbound on your phone">
+  <rect width="320" height="64" rx="12" fill="#ffc34a"/>
+  <path d="M28 20v24l20-12z" fill="#101c2b"/>
+  <text x="62" y="39" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="19" font-weight="700" fill="#101c2b" textLength="232" lengthAdjust="spacingAndGlyphs">Play Inkbound on your phone</text>
+</svg>

@@ -1,6 +1,8 @@
 # Kodi's games
 
-Two adventures at sea for Windows PCs. Both include Godot 4.8.
+Two adventures at sea. Inkbound plays in a phone’s browser, and both games can be downloaded for Windows PCs.
+
+[![Play Inkbound on your phone](play-on-phone.svg)](https://jefrix.github.io/Kodi/inkbound/)
 
 | Inkbound | Letters from the Seven Seas |
 | --- | --- |

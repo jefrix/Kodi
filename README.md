@@ -6,7 +6,7 @@ Two adventures at sea for Windows PCs. Both include Godot 4.8.
 | --- | --- |
 | ![The crew on the platform at Yesterday Station](inkbound.png) | ![The writing desk and sealed letters](letters.png) |
 | Find a missing crewmate, put a street back on the map and catch a train to Yesterday. Change what happens by editing the words in your journal. | Five correspondents, five accounts of what happened. Break a seal, look for evidence and choose a reply to see what your correspondent reveals next. |
-| [Download Inkbound � Chapters I-III](https://github.com/jefrix/Kodi/releases/download/v1.0/Inkbound-Chapter-Three.zip) | [Download Letters from the Seven Seas](https://github.com/jefrix/Kodi/releases/download/v1.0/Letters-from-the-Seven-Seas.zip) |
+| [Download Inkbound · Chapters I-III](https://github.com/jefrix/Kodi/releases/download/v1.0/Inkbound-Chapter-Three.zip) | [Download Letters from the Seven Seas](https://github.com/jefrix/Kodi/releases/download/v1.0/Letters-from-the-Seven-Seas.zip) |
 
 ## How to play
 
